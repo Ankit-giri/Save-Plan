@@ -1,4 +1,4 @@
-const CACHE_VERSION = "savefirst-v1.0.0";
+const CACHE_VERSION = "savefirst-v2.0.0";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -53,7 +53,6 @@ self.addEventListener("fetch", (event) => {
   const isCdn = url.hostname === "cdn.jsdelivr.net";
   if (!isSameOrigin && !isCdn) return;
 
-  // Icons / CDN scripts: cache-first with background fallback
   const isStaticMedia =
     isCdn || /\.(png|svg|ico|webp|jpg|jpeg)$/i.test(url.pathname);
 
@@ -73,7 +72,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // App HTML / JS / CSS / manifest: network-first so GitHub Pages updates land immediately
+  // Network-first for app shell so GitHub Pages updates appear right away
   event.respondWith(
     fetch(req)
       .then((res) => {

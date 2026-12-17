@@ -1,11 +1,11 @@
 {
   "name": "SaveFirst Planner",
   "short_name": "SaveFirst",
-  "description": "Save-First budget planner, Dual-PL payoff roadmap, prepay vs. invest simulator & wealth compounding tracker.",
+  "description": "Universal responsive personal finance planner: take-home budget, loans, credit card bills, SIP planner & recommendations, debt payoff roadmap, and wealth compounding.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#0b1220",
   "theme_color": "#10b981",
   "categories": [
